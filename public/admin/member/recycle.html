@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>回收站</title>
+</head>
+<body class="laytp-container-recycle">
+<div class="layui-card" id="recycle-search-form" style="display:none;">
+    <div class="layui-card-body">
+        <form class="layui-form" lay-filter="layui-form">
+            <div class="layui-form-item layui-inline">
+                <label class="layui-form-label" title="ID">ID</label>
+                <div class="layui-input-inline">
+                    <input type="text" name="search_param[id][value]" id="id" placeholder="请输入ID"
+                           class="layui-input" autocomplete="off">
+                    <input type="hidden" name="search_param[id][condition]" value="=">
+                </div>
+            </div>
+
+            <div class="layui-form-item layui-inline">
+                <label class="layui-form-label" title="邮箱">邮箱</label>
+                <div class="layui-input-inline">
+                    <input autocomplete="off" type="text" id="email" name="search_param[email][value]" placeholder="请输入邮箱" class="layui-input">
+                    <input type="hidden" name="search_param[email][condition]" value="LIKE">
+                </div>
+            </div>
+
+		<div class="layui-form-item layui-inline">
+                <label class="layui-form-label" title="昵称">昵称</label>
+                <div class="layui-input-inline">
+                    <input autocomplete="off" type="text" id="nickname" name="search_param[nickname][value]" placeholder="请输入昵称" class="layui-input">
+                    <input type="hidden" name="search_param[nickname][condition]" value="LIKE">
+                </div>
+            </div>
+
+		<div class="layui-form-item layui-inline">
+                <label class="layui-form-label" title="性别">性别</label>
+                <div class="layui-input-inline">
+                    <select id="sex" name="search_param[sex][value]">
+                        <option value="">请选择性别</option>
+        				<option value=""></option>
+						<option value="1">男</option>
+						<option value="2">女</option>
+                    </select>
+                    <input type="hidden" name="search_param[sex][condition]" value="=">
+                </div>
+            </div>
+
+		<div class="layui-form-item layui-inline">
+                <label class="layui-form-label" title="vip到期时间">vip到期时间</label>
+                <div class="layui-input-inline">
+                    <input type="text" class="layui-input laydate" id="vip_time" name="search_param[vip_time][value]"
+                    data-type="datetime"
+                    data-isRange="true"
+                    placeholder="请选择vip到期时间">
+                    <input type="hidden" name="search_param[vip_time][condition]" value="BETWEEN_STRTOTIME">
+                </div>
+            </div>
+
+		<div class="layui-form-item layui-inline">
+                <label class="layui-form-label" title="注册时间">注册时间</label>
+                <div class="layui-input-inline">
+                    <input type="text" class="layui-input laydate" id="login_time" name="search_param[login_time][value]"
+                    data-type="datetime"
+                    data-isRange="true"
+                    placeholder="请选择注册时间">
+                    <input type="hidden" name="search_param[login_time][condition]" value="BETWEEN">
+                </div>
+            </div>
+
+		<div class="layui-form-item layui-inline">
+                <label class="layui-form-label" title="登录IP">登录IP</label>
+                <div class="layui-input-inline">
+                    <input autocomplete="off" type="text" id="login_ip" name="search_param[login_ip][value]" placeholder="请输入登录IP" class="layui-input">
+                    <input type="hidden" name="search_param[login_ip][condition]" value="LIKE">
+                </div>
+            </div>
+
+		<div class="layui-form-item layui-inline">
+                <label class="layui-form-label" title="账号状态">账号状态</label>
+                <div class="layui-input-inline">
+                    <select id="status" name="search_param[status][value]">
+                        <option value="">请选择账号状态</option>
+        						<option value="2">锁定</option>
+						<option value="1">正常</option>
+
+                    </select>
+                    <input type="hidden" name="search_param[status][condition]" value="=">
+                </div>
+            </div>
+
+		<div class="layui-form-item layui-inline">
+                <label class="layui-form-label" title="创建时间">创建时间</label>
+                <div class="layui-input-inline">
+                    <input type="text" class="layui-input laydate" id="create_time" name="search_param[create_time][value]"
+                    data-type="datetime"
+                    data-isRange="true"
+                    placeholder="请选择创建时间">
+                    <input type="hidden" name="search_param[create_time][condition]" value="BETWEEN">
+                </div>
+            </div>
+
+		<div class="layui-form-item layui-inline">
+                <label class="layui-form-label" title="更新时间">更新时间</label>
+                <div class="layui-input-inline">
+                    <input type="text" class="layui-input laydate" id="update_time" name="search_param[update_time][value]"
+                    data-type="datetime"
+                    data-isRange="true"
+                    placeholder="请选择更新时间">
+                    <input type="hidden" name="search_param[update_time][condition]" value="BETWEEN">
+                </div>
+            </div>
+
+		<div class="layui-form-item layui-inline">
+                <label class="layui-form-label" title="删除时间">删除时间</label>
+                <div class="layui-input-inline">
+                    <input type="text" class="layui-input laydate" id="delete_time" name="search_param[delete_time][value]"
+                    data-type="datetime"
+                    data-isRange="true"
+                    placeholder="请选择删除时间">
+                    <input type="hidden" name="search_param[delete_time][condition]" value="BETWEEN">
+                </div>
+            </div>
+
+            <div class="layui-form-item layui-inline">
+                <button class="laytp-btn laytp-btn-md laytp-btn-primary" lay-submit lay-filter="laytp-recycle-search-form">
+                    <i class="layui-icon layui-icon-search"></i>
+                    查询
+                </button>
+                <button type="button" class="laytp-btn laytp-btn-md laytp-recycle-search-form-reset">
+                    <i class="layui-icon layui-icon-refresh"></i>
+                    重置
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<table id="laytp-recycle-table" lay-filter="laytp-recycle-table"></table>
+
+<script type="text/html" id="recycle-default-toolbar">
+    <button class="laytp-btn laytp-btn-primary laytp-btn-md" lay-event="restore">
+        <i class="laytp-icon laytp-icon-back"></i>
+        还原
+    </button>
+    <button class="laytp-btn laytp-btn-danger laytp-btn-md" lay-event="true-del">
+        <i class="layui-icon layui-icon-delete"></i>
+        删除
+    </button>
+    <button class="laytp-btn laytp-btn-warming laytp-btn-md" lay-event="recycle-search">
+        <i class="layui-icon layui-icon-search"></i>
+        搜索
+    </button>
+</script>
+
+<script type="text/html" id="recycle-default-bar">
+    <button class="laytp-btn laytp-btn-primary laytp-btn-xs" lay-event="restore"><i class="laytp-icon laytp-icon-back"></i>还原</button>
+    <button class="laytp-btn laytp-btn-danger laytp-btn-xs" lay-event="true-del"><i class="layui-icon layui-icon-delete"></i>删除</button>
+</script>
+
+<script>
+    if(localStorage.getItem("staticDomain")){
+        document.write("<link rel='stylesheet' href='" + localStorage.getItem("staticDomain") + "/component/laytp/css/laytp.css?v=" + localStorage.getItem("version") + "'>");
+        document.write("<script src='" + localStorage.getItem("staticDomain") + "/component/layui/layui.js?v="+localStorage.getItem("version")+"'><\/script>");
+        document.write("<script src='" + localStorage.getItem("staticDomain") + "/component/laytp/layuiConfig.js?v="+localStorage.getItem("version")+"'><\/script>");
+        document.write("<script src='" + localStorage.getItem("staticDomain") + "/admin/js/memberRecycle.js?v="+localStorage.getItem("version")+"'><\/script>");
+    }else{
+        document.write("<link rel='stylesheet' href='/static/component/laytp/css/laytp.css?v=" + localStorage.getItem("version") + "'>");
+        document.write("<script src='/static/component/layui/layui.js?v="+localStorage.getItem("version")+"'><\/script>");
+        document.write("<script src='/static/component/laytp/layuiConfig.js?v="+localStorage.getItem("version")+"'><\/script>");
+        document.write("<script src='/static/admin/js/memberRecycle.js?v="+localStorage.getItem("version")+"'><\/script>");
+    }
+</script>
+</body>
+</html>

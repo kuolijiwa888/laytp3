@@ -1,0 +1,579 @@
+@font-face {
+  font-family: "laytp-icon"; /* Project id 2654996 */
+  src: url('iconfont.woff2?t=1625555217253') format('woff2'),
+       url('iconfont.woff?t=1625555217253') format('woff'),
+       url('iconfont.ttf?t=1625555217253') format('truetype');
+}
+
+.laytp-icon {
+  font-family: "laytp-icon" !important;
+  font-size: 16px;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.laytp-icon-load:before {
+  content: "\e6f0";
+}
+
+.laytp-icon-download:before {
+  content: "\e68d";
+}
+
+.laytp-icon-electronics:before {
+  content: "\e68e";
+}
+
+.laytp-icon-drag:before {
+  content: "\e68f";
+}
+
+.laytp-icon-elipsis:before {
+  content: "\e690";
+}
+
+.laytp-icon-export:before {
+  content: "\e691";
+}
+
+.laytp-icon-explain:before {
+  content: "\e692";
+}
+
+.laytp-icon-edit:before {
+  content: "\e693";
+}
+
+.laytp-icon-eye-close:before {
+  content: "\e694";
+}
+
+.laytp-icon-email:before {
+  content: "\e695";
+}
+
+.laytp-icon-error:before {
+  content: "\e696";
+}
+
+.laytp-icon-favorite:before {
+  content: "\e697";
+}
+
+.laytp-icon-file-common:before {
+  content: "\e698";
+}
+
+.laytp-icon-file-delete:before {
+  content: "\e699";
+}
+
+.laytp-icon-file-add:before {
+  content: "\e69a";
+}
+
+.laytp-icon-film:before {
+  content: "\e69b";
+}
+
+.laytp-icon-fabulous:before {
+  content: "\e69c";
+}
+
+.laytp-icon-file:before {
+  content: "\e69d";
+}
+
+.laytp-icon-folder-close:before {
+  content: "\e69e";
+}
+
+.laytp-icon-filter:before {
+  content: "\e69f";
+}
+
+.laytp-icon-good:before {
+  content: "\e6a0";
+}
+
+.laytp-icon-hide:before {
+  content: "\e6a1";
+}
+
+.laytp-icon-home:before {
+  content: "\e6a2";
+}
+
+.laytp-icon-history:before {
+  content: "\e6a3";
+}
+
+.laytp-icon-file-open:before {
+  content: "\e6a4";
+}
+
+.laytp-icon-forward:before {
+  content: "\e6a5";
+}
+
+.laytp-icon-import:before {
+  content: "\e6a6";
+}
+
+.laytp-icon-image-text:before {
+  content: "\e6a7";
+}
+
+.laytp-icon-keyboard-26:before {
+  content: "\e6a8";
+}
+
+.laytp-icon-keyboard-9:before {
+  content: "\e6a9";
+}
+
+.laytp-icon-link:before {
+  content: "\e6aa";
+}
+
+.laytp-icon-layout:before {
+  content: "\e6ab";
+}
+
+.laytp-icon-fullscreen-shrink:before {
+  content: "\e6ac";
+}
+
+.laytp-icon-layers:before {
+  content: "\e6ad";
+}
+
+.laytp-icon-lock:before {
+  content: "\e6ae";
+}
+
+.laytp-icon-fullscreen-expand:before {
+  content: "\e6af";
+}
+
+.laytp-icon-map:before {
+  content: "\e6b0";
+}
+
+.laytp-icon-meh:before {
+  content: "\e6b1";
+}
+
+.laytp-icon-menu:before {
+  content: "\e6b2";
+}
+
+.laytp-icon-loading:before {
+  content: "\e6b3";
+}
+
+.laytp-icon-help:before {
+  content: "\e6b4";
+}
+
+.laytp-icon-minus-circle:before {
+  content: "\e6b5";
+}
+
+.laytp-icon-modular:before {
+  content: "\e6b6";
+}
+
+.laytp-icon-notification:before {
+  content: "\e6b7";
+}
+
+.laytp-icon-mic:before {
+  content: "\e6b8";
+}
+
+.laytp-icon-more:before {
+  content: "\e6b9";
+}
+
+.laytp-icon-pad:before {
+  content: "\e6ba";
+}
+
+.laytp-icon-operation:before {
+  content: "\e6bb";
+}
+
+.laytp-icon-play:before {
+  content: "\e6bc";
+}
+
+.laytp-icon-print:before {
+  content: "\e6bd";
+}
+
+.laytp-icon-mobile-phone:before {
+  content: "\e6be";
+}
+
+.laytp-icon-minus:before {
+  content: "\e6bf";
+}
+
+.laytp-icon-navigation:before {
+  content: "\e6c0";
+}
+
+.laytp-icon-pdf:before {
+  content: "\e6c1";
+}
+
+.laytp-icon-prompt:before {
+  content: "\e6c2";
+}
+
+.laytp-icon-move:before {
+  content: "\e6c3";
+}
+
+.laytp-icon-refresh:before {
+  content: "\e6c4";
+}
+
+.laytp-icon-run-up:before {
+  content: "\e6c5";
+}
+
+.laytp-icon-picture:before {
+  content: "\e6c6";
+}
+
+.laytp-icon-run-in:before {
+  content: "\e6c7";
+}
+
+.laytp-icon-pin:before {
+  content: "\e6c8";
+}
+
+.laytp-icon-save:before {
+  content: "\e6c9";
+}
+
+.laytp-icon-search:before {
+  content: "\e6ca";
+}
+
+.laytp-icon-share:before {
+  content: "\e6cb";
+}
+
+.laytp-icon-scanning:before {
+  content: "\e6cc";
+}
+
+.laytp-icon-security:before {
+  content: "\e6cd";
+}
+
+.laytp-icon-sign-out:before {
+  content: "\e6ce";
+}
+
+.laytp-icon-select:before {
+  content: "\e6cf";
+}
+
+.laytp-icon-stop:before {
+  content: "\e6d0";
+}
+
+.laytp-icon-success:before {
+  content: "\e6d1";
+}
+
+.laytp-icon-smile:before {
+  content: "\e6d2";
+}
+
+.laytp-icon-switch:before {
+  content: "\e6d3";
+}
+
+.laytp-icon-setting:before {
+  content: "\e6d4";
+}
+
+.laytp-icon-survey:before {
+  content: "\e6d5";
+}
+
+.laytp-icon-task:before {
+  content: "\e6d6";
+}
+
+.laytp-icon-skip:before {
+  content: "\e6d7";
+}
+
+.laytp-icon-text:before {
+  content: "\e6d8";
+}
+
+.laytp-icon-time:before {
+  content: "\e6d9";
+}
+
+.laytp-icon-telephone-out:before {
+  content: "\e6da";
+}
+
+.laytp-icon-toggle-left:before {
+  content: "\e6db";
+}
+
+.laytp-icon-toggle-right:before {
+  content: "\e6dc";
+}
+
+.laytp-icon-telephone:before {
+  content: "\e6dd";
+}
+
+.laytp-icon-top:before {
+  content: "\e6de";
+}
+
+.laytp-icon-unlock:before {
+  content: "\e6df";
+}
+
+.laytp-icon-user:before {
+  content: "\e6e0";
+}
+
+.laytp-icon-upload:before {
+  content: "\e6e1";
+}
+
+.laytp-icon-work:before {
+  content: "\e6e2";
+}
+
+.laytp-icon-training:before {
+  content: "\e6e3";
+}
+
+.laytp-icon-warning:before {
+  content: "\e6e4";
+}
+
+.laytp-icon-zoom-in:before {
+  content: "\e6e5";
+}
+
+.laytp-icon-zoom-out:before {
+  content: "\e6e6";
+}
+
+.laytp-icon-add-bold:before {
+  content: "\e6e7";
+}
+
+.laytp-icon-arrow-left-bold:before {
+  content: "\e6e8";
+}
+
+.laytp-icon-arrow-up-bold:before {
+  content: "\e6e9";
+}
+
+.laytp-icon-close-bold:before {
+  content: "\e6ea";
+}
+
+.laytp-icon-arrow-down-bold:before {
+  content: "\e6eb";
+}
+
+.laytp-icon-minus-bold:before {
+  content: "\e6ec";
+}
+
+.laytp-icon-arrow-right-bold:before {
+  content: "\e6ed";
+}
+
+.laytp-icon-select-bold:before {
+  content: "\e6ee";
+}
+
+.laytp-icon-3column:before {
+  content: "\e663";
+}
+
+.laytp-icon-column-4:before {
+  content: "\e664";
+}
+
+.laytp-icon-add:before {
+  content: "\e665";
+}
+
+.laytp-icon-add-circle:before {
+  content: "\e666";
+}
+
+.laytp-icon-adjust:before {
+  content: "\e667";
+}
+
+.laytp-icon-arrow-up-circle:before {
+  content: "\e668";
+}
+
+.laytp-icon-arrow-right-circle:before {
+  content: "\e669";
+}
+
+.laytp-icon-arrow-down:before {
+  content: "\e66a";
+}
+
+.laytp-icon-ashbin:before {
+  content: "\e66b";
+}
+
+.laytp-icon-arrow-right:before {
+  content: "\e66c";
+}
+
+.laytp-icon-browse:before {
+  content: "\e66d";
+}
+
+.laytp-icon-bottom:before {
+  content: "\e66e";
+}
+
+.laytp-icon-back:before {
+  content: "\e66f";
+}
+
+.laytp-icon-bad:before {
+  content: "\e670";
+}
+
+.laytp-icon-arrow-double-left:before {
+  content: "\e671";
+}
+
+.laytp-icon-arrow-left-circle:before {
+  content: "\e672";
+}
+
+.laytp-icon-arrow-double-right:before {
+  content: "\e673";
+}
+
+.laytp-icon-caps-lock:before {
+  content: "\e674";
+}
+
+.laytp-icon-camera:before {
+  content: "\e675";
+}
+
+.laytp-icon-chart-bar:before {
+  content: "\e676";
+}
+
+.laytp-icon-attachment:before {
+  content: "\e677";
+}
+
+.laytp-icon-code:before {
+  content: "\e678";
+}
+
+.laytp-icon-close:before {
+  content: "\e679";
+}
+
+.laytp-icon-check-item:before {
+  content: "\e67a";
+}
+
+.laytp-icon-calendar:before {
+  content: "\e67b";
+}
+
+.laytp-icon-comment:before {
+  content: "\e67c";
+}
+
+.laytp-icon-column-vertical:before {
+  content: "\e67d";
+}
+
+.laytp-icon-column-horizontal:before {
+  content: "\e67e";
+}
+
+.laytp-icon-complete:before {
+  content: "\e67f";
+}
+
+.laytp-icon-chart-pie:before {
+  content: "\e680";
+}
+
+.laytp-icon-cry:before {
+  content: "\e681";
+}
+
+.laytp-icon-customer-service:before {
+  content: "\e682";
+}
+
+.laytp-icon-delete:before {
+  content: "\e683";
+}
+
+.laytp-icon-direction-down:before {
+  content: "\e684";
+}
+
+.laytp-icon-copy:before {
+  content: "\e685";
+}
+
+.laytp-icon-cut:before {
+  content: "\e686";
+}
+
+.laytp-icon-data-view:before {
+  content: "\e687";
+}
+
+.laytp-icon-direction-down-circle:before {
+  content: "\e688";
+}
+
+.laytp-icon-direction-right:before {
+  content: "\e689";
+}
+
+.laytp-icon-direction-up:before {
+  content: "\e68a";
+}
+
+.laytp-icon-discount:before {
+  content: "\e68b";
+}
+
+.laytp-icon-direction-left:before {
+  content: "\e68c";
+}
+

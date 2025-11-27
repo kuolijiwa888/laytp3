@@ -1,0 +1,20 @@
+<div class="layui-input-inline"{%width%}>
+                    <div class="linkageXmSelect"
+                        data-id="{%field%}"
+                        data-name="search_param[{%field%}][value]"
+                        data-leftId="{%leftId%}"
+                        data-rightId="{%rightId%}"
+                        data-route="{%route%}"
+                        data-textField="{%textField%}"
+                        data-subTextField="{%subTextField%}"
+                        data-param='{%param%}'
+                        data-paging="{%paging%}"
+                        data-pageSize="10"
+                        data-search="{%search%}"
+                        data-searchParam='{%searchParam%}'
+                        data-leftOnchangeParam='{%leftOnchangeParam%}'
+                        data-valueField="id"
+                        data-placeholder="请选择{%comment%}"
+                    ></div>
+                    <input type="hidden" name="search_param[{%field%}][condition]" value="=">
+                </div>

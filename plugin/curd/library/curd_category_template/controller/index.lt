@@ -1,0 +1,23 @@
+
+    //查看
+    public function index(){
+        $where = $this->buildSearchParams();
+        $order = $this->buildOrder();
+        $sourceData = $this->model->where($where)->order($order){%withRelation%};
+        $isTree = $this->request->param('is_tree');
+        if($isTree){
+            $menuTreeObj = Tree::instance();
+            $menuTreeObj->init($sourceData->select()->toArray());
+            $data = $menuTreeObj->getRootTrees();
+        }else{
+            $paging = $this->request->param('paging', false);
+            if ($paging) {
+                $limit        = $this->request->param('limit', Config::get('paginate.limit'));
+                $data         = $sourceData->paginate($limit)->toArray();
+                $data['data'] = $this->getSelectedData($data['data']);
+            } else {
+                $data = $sourceData->select()->toArray();
+            }
+        }
+        return $this->success('数据获取成功', $data);
+    }

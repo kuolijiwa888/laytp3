@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>列表页面</title>
+</head>
+<body class="laytp-container">
+<div id="search-form" style="display:none;">
+    <div class="layui-layer-title">搜索</div>
+    <form class="layui-form search-form-body" lay-filter="layui-form" style="margin-top:20px;">
+        <div class="layui-form-item layui-inline">
+            <label class="layui-form-label" title="ID">ID</label>
+            <div class="layui-input-inline">
+                <input autocomplete="off" type="text" id="id" name="search_param[id][value]" placeholder="请输入ID" class="layui-input">
+                <input type="hidden" name="search_param[id][condition]" value="=">
+            </div>
+        </div>
+
+        <div class="layui-form-item layui-inline">
+            <label class="layui-form-label" title="邮箱">邮箱</label>
+            <div class="layui-input-inline">
+                <input autocomplete="off" type="text" id="email" name="search_param[email][value]" placeholder="请输入邮箱" class="layui-input">
+                <input type="hidden" name="search_param[email][condition]" value="LIKE">
+            </div>
+        </div>
+
+        <div class="layui-form-item layui-inline">
+            <label class="layui-form-label" title="昵称">昵称</label>
+            <div class="layui-input-inline">
+                <input autocomplete="off" type="text" id="nickname" name="search_param[nickname][value]" placeholder="请输入昵称" class="layui-input">
+                <input type="hidden" name="search_param[nickname][condition]" value="LIKE">
+            </div>
+        </div>
+
+        <div class="layui-form-item layui-inline">
+            <label class="layui-form-label" title="性别">性别</label>
+            <div class="layui-input-inline">
+                <select id="sex" name="search_param[sex][value]">
+                    <option value="">请选择性别</option>
+                    <option value=""></option>
+                    <option value="1">男</option>
+                    <option value="2">女</option>
+                </select>
+                <input type="hidden" name="search_param[sex][condition]" value="=">
+            </div>
+        </div>
+
+        <div class="layui-form-item layui-inline">
+            <label class="layui-form-label" title="vip到期时间">vip到期时间</label>
+            <div class="layui-input-inline">
+                <input type="text" class="layui-input laydate" id="vip_time" name="search_param[vip_time][value]"
+                    data-type="datetime"
+                    data-isRange="true"
+                    placeholder="请选择vip到期时间">
+                <input type="hidden" name="search_param[vip_time][condition]" value="BETWEEN_STRTOTIME">
+            </div>
+        </div>
+
+        <div class="layui-form-item layui-inline">
+            <label class="layui-form-label" title="注册时间">注册时间</label>
+            <div class="layui-input-inline">
+                <input type="text" class="layui-input laydate" id="login_time" name="search_param[login_time][value]"
+                    data-type="datetime"
+                    data-isRange="true"
+                    placeholder="请选择注册时间">
+                <input type="hidden" name="search_param[login_time][condition]" value="BETWEEN">
+            </div>
+        </div>
+
+        <div class="layui-form-item layui-inline">
+            <label class="layui-form-label" title="登录IP">登录IP</label>
+            <div class="layui-input-inline">
+                <input autocomplete="off" type="text" id="login_ip" name="search_param[login_ip][value]" placeholder="请输入登录IP" class="layui-input">
+                <input type="hidden" name="search_param[login_ip][condition]" value="LIKE">
+            </div>
+        </div>
+
+        <div class="layui-form-item layui-inline">
+            <label class="layui-form-label" title="账号状态">账号状态</label>
+            <div class="layui-input-inline">
+                <select id="status" name="search_param[status][value]">
+                    <option value="">请选择账号状态</option>
+                    <option value="2">锁定</option>
+                    <option value="1">正常</option>
+                </select>
+                <input type="hidden" name="search_param[status][condition]" value="=">
+            </div>
+        </div>
+
+        <div class="layui-form-item layui-inline">
+            <label class="layui-form-label" title="创建时间">创建时间</label>
+            <div class="layui-input-inline">
+                <input type="text" class="layui-input laydate" id="create_time" name="search_param[create_time][value]"
+                    data-type="datetime"
+                    data-isRange="true"
+                    placeholder="请选择创建时间">
+                <input type="hidden" name="search_param[create_time][condition]" value="BETWEEN">
+            </div>
+        </div>
+
+        <div class="bottom">
+            <div class="button-container">
+                <button class="laytp-btn laytp-btn-primary laytp-btn-sm" lay-submit="" lay-filter="laytp-search-form">
+                    <i class="layui-icon layui-icon-ok"></i>
+                    提交
+                </button>
+                <button type="button" class="laytp-btn laytp-btn-sm laytp-search-form-reset">
+                    <i class="layui-icon layui-icon-refresh"></i>
+                    重置
+                </button>
+            </div>
+        </div>
+    </form>
+</div>
+<div class="layui-card">
+    <div class="layui-card-body">
+        <table id="laytp-table" lay-filter="laytp-table"></table>
+    </div>
+</div>
+
+<script type="text/html" id="default-toolbar">
+    {{# if(facade.hasAuth("/admin.member/edit") || facade.hasAuth("/admin.member/del")){ }}
+    <div class="dropdown-menu">
+        <button class="laytp-btn laytp-btn-primary laytp-btn-md">
+            <i class="layui-icon layui-icon-triangle-d"></i>
+            批量操作
+        </button>
+        <ul class="dropdown-menu-nav layui-anim-upbit dropdown-bottom-left layui-anim">
+            <div class="dropdown-anchor"></div>
+            {{# if(facade.hasAuth("/admin.member/edit")){ }}
+            <li><a lay-event="edit"><i class="layui-icon layui-icon-edit"></i>编辑</a></li>
+            {{# } }}
+            {{# if(facade.hasAuth("/admin.member/del")){ }}
+            <li><a lay-event="del"><i class="layui-icon layui-icon-delete"></i>删除</a></li>
+            {{# } }}
+        </ul>
+    </div>
+    {{# } }}
+    {{# if(facade.hasAuth("/admin.member/add")){ }}
+    <button class="laytp-btn laytp-btn-danger laytp-btn-md" lay-event="add">
+        <i class="layui-icon layui-icon-add-1"></i>
+        新增
+    </button>
+    {{# } }}
+    <button class="laytp-btn laytp-btn-warming laytp-btn-md" lay-event="search">
+        <i class="layui-icon layui-icon-search"></i>
+        搜索
+    </button>
+    {{# if(facade.hasAuth("/admin.member/recycle")){ }}
+    <button class="laytp-btn laytp-btn-success laytp-btn-md" lay-event="recycle">
+        <i class="layui-icon layui-icon-delete"></i>
+        回收站
+    </button>
+    {{# } }}
+</script>
+
+<script type="text/html" id="default-bar">
+    {{# if(facade.hasAuth("/admin.member/edit")){ }}
+    <button class="laytp-btn laytp-btn-primary laytp-btn-xs" lay-event="edit"><i class="layui-icon layui-icon-edit"></i>编辑</button>
+    {{# } }}
+    {{# if(facade.hasAuth("/admin.member/del")){ }}
+    <button class="laytp-btn laytp-btn-danger laytp-btn-xs" lay-event="del"><i class="layui-icon layui-icon-delete"></i>删除</button>
+    {{# } }}
+</script>
+
+<script>
+    if(localStorage.getItem("staticDomain")){
+        document.write("<link rel='stylesheet' href='" + localStorage.getItem("staticDomain") + "/component/laytp/css/laytp.css?v=" + localStorage.getItem("version") + "'>");
+        document.write("<script src='" + localStorage.getItem("staticDomain") + "/component/layui/layui.js?v="+localStorage.getItem("version")+"'><\/script>");
+        document.write("<script src='" + localStorage.getItem("staticDomain") + "/component/laytp/layuiConfig.js?v="+localStorage.getItem("version")+"'><\/script>");
+        document.write("<script src='" + localStorage.getItem("staticDomain") + "/admin/js/member.js?v="+localStorage.getItem("version")+"'><\/script>");
+    }else{
+        document.write("<link rel='stylesheet' href='/static/component/laytp/css/laytp.css?v=" + localStorage.getItem("version") + "'>");
+        document.write("<script src='/static/component/layui/layui.js?v="+localStorage.getItem("version")+"'><\/script>");
+        document.write("<script src='/static/component/laytp/layuiConfig.js?v="+localStorage.getItem("version")+"'><\/script>");
+        document.write("<script src='/static/admin/js/member.js?v="+localStorage.getItem("version")+"'><\/script>");
+    }
+</script>
+</body>
+</html>
